@@ -1,0 +1,18 @@
+[
+  {
+    "onet_code": "15-1252.00",
+    "title": "Software Developers",
+    "tasks": ["Develop and test software", "Document system requirements", "Collaborate with cross-functional teams"],
+    "skills": ["Critical Thinking", "Programming", "Active Learning"],
+    "abilities": ["Deductive Reasoning", "Problem Sensitivity"],
+    "source_version": "subset_demo_2026"
+  },
+  {
+    "onet_code": "11-1021.00",
+    "title": "General and Operations Managers",
+    "tasks": ["Direct daily operations", "Review reports", "Manage staff performance"],
+    "skills": ["Coordination", "Leadership", "Judgment and Decision Making"],
+    "abilities": ["Oral Comprehension", "Information Ordering"],
+    "source_version": "subset_demo_2026"
+  }
+]

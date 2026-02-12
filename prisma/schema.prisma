@@ -1,0 +1,69 @@
+// Prisma schema for Promotion Altitude Risk Engine — AI + Benchmark Edition.
+//
+// In addition to role benchmark data, this schema includes workforce
+// performance tracking models for daily employee logs and manager
+// analytics workflows.
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model RoleBenchmark {
+  id                  Int      @id @default(autoincrement())
+  name                String   @unique
+  level               Int
+  cognitiveLoadAvg    Int
+  typicalMeetingsMin  Int
+  typicalMeetingsMax  Int
+  typicalTeamMin      Int
+  typicalTeamMax      Int
+  decisionFrequency   String
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+}
+
+model Employee {
+  id             Int                @id @default(autoincrement())
+  employeeCode   String             @unique
+  fullName       String
+  role           String
+  department     String
+  managerName    String
+  tenureMonths   Int
+  baselineTarget Int
+  createdAt      DateTime           @default(now())
+  updatedAt      DateTime           @updatedAt
+  logs           EmployeeDailyLog[]
+}
+
+model EmployeeDailyLog {
+  id                    Int      @id @default(autoincrement())
+  employeeId            Int
+  logDate               DateTime
+  hoursWorked           Float
+  meetingsCount         Int
+  tasksCompleted        Int
+  deepWorkHours         Float
+  qualityScore          Int
+  decisionImpact        String
+  stressLevel           Int
+  blockers              String
+  accomplishments       String
+  managerVisibilityNote String
+  aiSummary             String
+  performanceScore      Int
+  aiAdjustment          Int      @default(0)
+  aiAdjustmentRationale String   @default("")
+  aiModelUsed           String   @default("fallback")
+  customMetrics         String   @default("[]")
+  createdAt             DateTime @default(now())
+
+  employee Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+
+  @@index([employeeId, logDate])
+}
